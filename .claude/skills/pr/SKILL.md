@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Open or update a pull request in this repository — title, body in the What/Why/Verified/Checklist form, the public-repository check, one push per PR. Use whenever a branch is ready for review or a PR body needs rewriting.
+description: Prepare or update a pull request in this repository (the maintainer creates it) — title, body in the What/Why/Verified/Checklist form, the public-repository check, one push per PR. Use whenever a branch is ready for review or a PR body needs rewriting.
 ---
 
 # Pull requests
@@ -41,10 +41,18 @@ decision was made, AI attribution lines or `Co-Authored-By` trailers.
 
 ## Open or update
 
+A session never creates the pull request; the maintainer does. Push the branch, write the body to a
+file outside the repository, and hand over the create command with every argument filled in, so it
+works from any folder:
+
 ```bash
 git push -u origin <branch>                       # one push per PR; none while its CI runs
-gh pr create --title "<title>" --body-file <file>  # or --fill-first and edit
-gh pr edit <number> --body-file <file>             # rewrite the body after a change
+# handed to the maintainer, not run by the session:
+gh pr create --repo Tarjim-io/tarjim-js --draft --base main --head <branch> --title "<title>" --body-file <absolute path>
 ```
+
+Once it exists, the session may rewrite the body (`gh pr edit <number> --repo Tarjim-io/tarjim-js --body-file <file>`)
+and mark it ready when CI is green on the current head (`gh pr ready <number> --repo Tarjim-io/tarjim-js`).
+Merging stays with the maintainer.
 
 After a fix pushed to an open PR, update **Verified** so it describes the branch as it is now.
