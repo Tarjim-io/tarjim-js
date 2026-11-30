@@ -84,6 +84,10 @@ The public API is `Tarjim.start`, the types `TarjimConfig`, `TarjimInstance`, `T
 error classes `TarjimConfigError` and `TarjimLanguageError` (exported as values, so `instanceof` works).
 `@tarjim/browser/internal` is not a public API and may change in any release.
 
+It runs in Chrome and Edge 92+, Firefox 96+ and Safari 15.4+, and the published code is ES2020 (`?.`,
+`??`). A bundler that does not transpile `node_modules`, such as webpack 4 on its own, cannot parse it;
+add a transpile step for `@tarjim/*` there. Create React App 4 already transpiles dependencies.
+
 ## Options
 
 | option | |
