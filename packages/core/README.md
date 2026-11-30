@@ -33,7 +33,9 @@ README](../browser/README.md); they are the same.
 `tarjim-pull` downloads slices of a stage's current release and writes them to a file as one JSON
 array, ready to pass as `embedded`. It checks the manifest against `meta.checksum` and every slice
 against its hash, as the SDK does in the browser. Use it to commit a snapshot of your text for
-end-to-end tests, or for a first visit before anything has downloaded.
+end-to-end tests, or for a first visit before anything has downloaded. It needs Node 20.19 or later
+even when your app builds on an older Node: it only writes a file, so run it with a newer Node and
+commit what it writes.
 
 ```sh
 TARJIM_APIKEY=tj_prod_… npx -p @tarjim/core@alpha tarjim-pull \
