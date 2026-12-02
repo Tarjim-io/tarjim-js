@@ -51,8 +51,8 @@ git push -u origin <branch>                       # one push per PR; none while 
 gh pr create --repo Tarjim-io/tarjim-js --draft --base main --head <branch> --title "<title>" --body-file <absolute path>
 ```
 
-Once it exists, the session may rewrite the body (`gh pr edit <number> --repo Tarjim-io/tarjim-js --body-file <file>`)
-and mark it ready when CI is green on the current head (`gh pr ready <number> --repo Tarjim-io/tarjim-js`).
-Merging stays with the maintainer.
+Once it exists, the session may rewrite the body (`gh pr edit <number> --repo Tarjim-io/tarjim-js --body-file <file>`).
+Marking it ready and merging stay with the maintainer: when CI is green on the current head, hand over
+`gh pr ready <number> --repo Tarjim-io/tarjim-js` and the merge command with the head commit they apply to.
 
 After a fix pushed to an open PR, update **Verified** so it describes the branch as it is now.
